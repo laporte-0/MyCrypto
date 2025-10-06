@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Wallet n°{{ wallet.id|default('N/A') }}{% endblock %}
+
+{% block body %}
+    <div class="container px-4 px-lg-5 mt-5">
+        <h1>Wallet Details</h1>
+
+        <table class="table table-bordered table-hover">
+            <tbody>
+                <tr>
+                    <th scope="row">Id</th>
+                    <td>{{ wallet.id|default('N/A') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Name</th>
+                    <td>{{ wallet.name|default('N/A') }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Crypto Assets</th>
+                    <td>
+                        <ul class="list-group">
+                            {% for cryptoasset in wallet.cryptoassets %}
+                                <li class="list-group-item">
+                                    <a href="{{ path('cryptoasset_show', {'id': cryptoasset.id}) }}">{{ cryptoasset.name|default('N/A') }} ({{ cryptoasset.symbol|default('N/A') }})</a>
+                                </li>
+                            {% else %}
+                                <li class="list-group-item">No crypto assets found.</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="{{ path('wallet_index') }}" class="btn btn-primary mt-3">Back to wallet list</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+bootstrap_menu:
+    menus:
+        main:
+            items:
+                home:
+                    label: 'Home'
+                    route: 'wallet_index'
+                cryptoassets:
+                    label: 'Crypto Assets'
+                    route: 'cryptoasset_index'
