@@ -27,6 +27,9 @@ class Wallet
     #[ORM\OneToMany(targetEntity: CryptoAsset::class, mappedBy: 'wallet', orphanRemoval: true)]
     private Collection $cryptoAssets;
 
+    #[ORM\OneToOne(mappedBy: 'wallet', cascade: ['persist', 'remove'])]
+    private ?Member $member = null;
+
     public function __construct()
     {
         $this->cryptoAssets = new ArrayCollection();
@@ -82,12 +85,38 @@ class Wallet
     public function removeCryptoAsset(CryptoAsset $cryptoAsset): static
     {
         if ($this->cryptoAssets->removeElement($cryptoAsset)) {
-            // set the owning side to null (unless already changed)
+            
             if ($cryptoAsset->getWallet() === $this) {
                 $cryptoAsset->setWallet(null);
             }
         }
 
         return $this;
+    }
+
+    public function getMember(): ?Member
+    {
+        return $this->member;
+    }
+
+    public function setMember(Member $member): static
+    {
+        
+        if ($member->getWallet() !== $this) {
+            $member->setWallet($this);
+        }
+
+        $this->member = $member;
+
+        return $this;
+    }
+    public function __toString(): string
+    {
+        
+        if ($this->getName()) {
+            return $this->getName();
+        }
+        
+        return 'Wallet #'.$this->getId();
     }
 }

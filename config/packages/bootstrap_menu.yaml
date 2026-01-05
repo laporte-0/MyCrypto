@@ -7,4 +7,4 @@ bootstrap_menu:
                     route: 'wallet_index'
                 cryptoassets:
                     label: 'Crypto Assets'
-                    route: 'cryptoasset_index'
+                    route: 'app_crypto_asset_index'

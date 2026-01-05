@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Membre {{ member.email }}{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Membre — {{ member.email }}</h1>
+    <a class="btn btn-outline-secondary"
+       href="{{ path('app_member_index') }}">
+      ← Retour à la liste des membres
+    </a>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">{{ member.email }}</dd>
+
+        <dt class="col-sm-3">Nom</dt>
+        <dd class="col-sm-9">{{ member.nom ?? '—' }}</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">{{ member.description ?? '—' }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  {# lien vers le wallet #}
+  {% if member.wallet %}
+    <a class="btn btn-primary mb-4"
+       href="{{ path('wallet_show', { id: member.wallet.id }) }}">
+      Voir mon wallet
+    </a>
+  {% endif %}
+
+  {# 15.1 — Portfolios du membre #}
+  <h2 class="h4 mb-3">Mes portfolios</h2>
+
+  <a class="btn btn-sm btn-success mb-3"
+     href="{{ path('app_portfolio_new', { id: member.id }) }}">
+    + Créer un nouveau portfolio
+  </a>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover mb-0 align-middle">
+        <thead>
+        <tr>
+          <th>#</th>
+          <th>Description</th>
+          <th>Publié</th>
+          <th>#Assets</th>
+          <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for portfolio in portfolios %}
+          <tr>
+            <td>{{ portfolio.id }}</td>
+            <td>{{ portfolio.description }}</td>
+            <td>
+              {% if portfolio.publiee %}
+                <span class="badge text-bg-success">Oui</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Non</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="badge text-bg-info">
+                {{ portfolio.cryptoAssets|length }}
+              </span>
+            </td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-primary"
+                 href="{{ path('app_portfolio_show', { id: portfolio.id }) }}">
+                Voir
+              </a>
+              <a class="btn btn-sm btn-primary"
+                 href="{{ path('app_portfolio_edit', { id: portfolio.id }) }}">
+                Modifier
+              </a>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-3">
+              Aucun portfolio pour ce membre.
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -22,17 +22,24 @@
                         <ul class="list-group">
                             {% for cryptoasset in wallet.cryptoassets %}
                                 <li class="list-group-item">
-                                    <a href="{{ path('cryptoasset_show', {'id': cryptoasset.id}) }}">{{ cryptoasset.name|default('N/A') }} ({{ cryptoasset.symbol|default('N/A') }})</a>
+                                    <a href="{{ path('app_crypto_asset_show', {'id': cryptoasset.id}) }}">{{ cryptoasset.name|default('N/A') }} ({{ cryptoasset.symbol|default('N/A') }})</a>
                                 </li>
                             {% else %}
                                 <li class="list-group-item">No crypto assets found.</li>
                             {% endfor %}
                         </ul>
                     </td>
+                    <a class="btn btn-sm btn-success mb-3"
+   href="{{ path('app_crypto_asset_new', { id: wallet.id }) }}">
+  Ajouter un crypto-asset
+</a>
                 </tr>
             </tbody>
         </table>
 
-        <a href="{{ path('wallet_index') }}" class="btn btn-primary mt-3">Back to wallet list</a>
+        <a class="btn btn-outline-secondary"
+   href="{{ path('app_member_show', { id: wallet.member.id }) }}">
+  ← Retour au membre
+</a>
     </div>
 {% endblock %}

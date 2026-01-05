@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CryptoAsset {{ cryptoAsset.name }}{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">
+      CryptoAsset — {{ cryptoAsset.name }}
+    </h1>
+    <a class="btn btn-outline-secondary"
+       href="{{ path('app_portfolio_show', { id: portfolio.id }) }}">
+      ← Retour au portfolio
+    </a>
+  </div>
+
+  {# Image si disponible #}
+  {% if cryptoAsset.imageFilename %}
+    <div class="mb-4 text-center">
+      <img
+        src="{{ app.request.basePath ~ '/uploads/crypto_assets/' ~ cryptoAsset.imageFilename }}"
+        alt="Image de {{ cryptoAsset.name }}"
+        class="img-fluid rounded"
+        style="max-width: 300px;"
+      >
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Nom</dt>
+        <dd class="col-sm-9">{{ cryptoAsset.name }}</dd>
+
+        <dt class="col-sm-3">Symbole</dt>
+        <dd class="col-sm-9">{{ cryptoAsset.symbol ?? '—' }}</dd>
+
+        <dt class="col-sm-3">Quantité</dt>
+        <dd class="col-sm-9">
+          {{ cryptoAsset.quantity is not null ? cryptoAsset.quantity : '—' }}
+        </dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

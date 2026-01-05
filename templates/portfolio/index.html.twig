@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Portfolios{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">Mes Portfolios</h1>
+
+        <a href="{{ path('app_portfolio_new', { id: app.user.id }) }}"
+           class="btn btn-success btn-sm">
+            <i class="bi bi-folder-plus"></i> Nouveau Portfolio
+        </a>
+    </div>
+
+    {% if portfolios is empty %}
+        <div class="alert alert-info">
+            Aucun portfolio pour le moment.
+        </div>
+    {% else %}
+
+        <div class="row g-3">
+        {% for portfolio in portfolios %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            Portfolio #{{ portfolio.id }}
+                        </h5>
+
+                        <p class="text-muted small">
+                            {{ portfolio.description|default('—') }}
+                        </p>
+
+                        <p>
+                            {% if portfolio.publiee %}
+                                <span class="badge bg-success">Public</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Privé</span>
+                            {% endif %}
+                        </p>
+
+                        <a href="{{ path('app_portfolio_show', {id: portfolio.id}) }}"
+                           class="btn btn-outline-primary btn-sm">
+                            Voir
+                        </a>
+
+                        <a href="{{ path('app_portfolio_edit', {id: portfolio.id}) }}"
+                           class="btn btn-outline-secondary btn-sm">
+                            Modifier
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

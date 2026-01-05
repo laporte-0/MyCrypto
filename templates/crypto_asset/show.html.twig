@@ -1,37 +1,63 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}CryptoAsset n°{{ cryptoasset.id|default('N/A') }}{% endblock %}
+{% block title %}Crypto Asset {{ crypto_asset.name }}{% endblock %}
 
 {% block body %}
-    <div class="container px-4 px-lg-5 mt-5">
-        <h1>CryptoAsset Details</h1>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-        <table class="table table-bordered table-hover">
-            <tbody>
-                <tr>
-                    <th scope="row">Id</th>
-                    <td>{{ cryptoasset.id|default('N/A') }}</td>
-                </tr>
-                <tr>
-                    <th scope="row">Name</th>
-                    <td>{{ cryptoasset.name|default('N/A') }}</td>
-                </tr>
-                <tr>
-                    <th scope="row">Description</th>
-                    <td>{{ cryptoasset.description|default('N/A') }}</td>
-                </tr>
-                <tr>
-                    <th scope="row">Symbol</th>
-                    <td>{{ cryptoasset.symbol|default('N/A') }}</td>
-                </tr>
-            </tbody>
-        </table>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h3 mb-0">Crypto Asset</h1>
 
-        {% if cryptoasset.wallet %}
-            <a href="{{ path('wallet_show', {'id': cryptoasset.wallet.id}) }}" class="btn btn-secondary mt-3">Back to wallet</a>
-        {% else %}
-            <p class="text-muted">No associated wallet.</p>
-        {% endif %}
-        <a href="{{ path('cryptoasset_index') }}" class="btn btn-primary mt-3">Back to crypto asset list</a>
+                <div class="btn-group">
+                    <a href="{{ path('app_crypto_asset_index') }}"
+                       class="btn btn-outline-secondary btn-sm">
+                        ← Back to list
+                    </a>
+                    <a href="{{ path('app_crypto_asset_edit', { id: crypto_asset.id }) }}"
+                       class="btn btn-outline-primary btn-sm">
+                        Edit
+                    </a>
+                    {{ include('crypto_asset/_delete_form.html.twig') }}
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Id</dt>
+                        <dd class="col-sm-9">{{ crypto_asset.id }}</dd>
+
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">{{ crypto_asset.name }}</dd>
+
+                        <dt class="col-sm-3">Symbol</dt>
+                        <dd class="col-sm-9">{{ crypto_asset.symbol }}</dd>
+
+                        <dt class="col-sm-3">Quantity</dt>
+                        <dd class="col-sm-9">{{ crypto_asset.quantity }}</dd>
+                    </dl>
+                </div>
+            </div>
+
+            {% if crypto_asset.imageFilename %}
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        Image
+                    </div>
+                    <div class="card-body text-center">
+                        <img
+                            src="{{ app.request.basePath ~ '/uploads/crypto_assets/' ~ crypto_asset.imageFilename  }}"
+                            alt="Image of {{ crypto_asset.name }}"
+                            class="img-fluid rounded shadow-sm"
+                            style="max-height: 300px;"
+                        >
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
     </div>
+</div>
 {% endblock %}

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Wallet;
+use App\Entity\CryptoAsset;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -15,29 +16,39 @@ class WalletRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Wallet::class);
     }
-
-    //    /**
-    //     * @return Wallet[] Returns an array of Wallet objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('w')
-    //            ->andWhere('w.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('w.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Wallet
-    //    {
-    //        return $this->createQueryBuilder('w')
-    //            ->andWhere('w.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    
+    public function save(Wallet $entity, bool $flush = false): void
+    {
+        $this->getEntityManager()->persist($entity);
+        
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+    
+    /**
+     * Suppression d'un wallet + de tous ses CryptoAssets
+     */
+    public function remove(Wallet $entity, bool $flush = false): void
+    {
+        $em = $this->getEntityManager();
+        
+        /** @var CryptoAsset[] $assets */
+        $assets = $entity->getCryptoAssets()->toArray();
+        
+        $cryptoAssetRepo = $em->getRepository(CryptoAsset::class);
+        
+        
+        foreach ($assets as $asset) {
+            
+            $cryptoAssetRepo->remove($asset, false);
+        }
+        
+        
+        $em->remove($entity);
+        
+        if ($flush) {
+            $em->flush();
+        }
+    }
 }

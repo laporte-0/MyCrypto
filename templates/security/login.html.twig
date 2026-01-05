@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="max-width: 400px;">
+  <h1 class="h4 mb-4">Connexion</h1>
+
+  {% if error %}
+    <div class="alert alert-danger">
+      Identifiants invalides ou problème de connexion.
+    </div>
+  {% endif %}
+
+  <form method="post" action="{{ path('app_login') }}">
+    <div class="mb-3">
+      <label for="inputEmail" class="form-label">Email</label>
+      <input
+        type="email"
+        name="_username"
+        id="inputEmail"
+        class="form-control"
+        value="{{ last_username }}"
+        required
+        autofocus
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="inputPassword" class="form-label">Mot de passe</label>
+      <input
+        type="password"
+        name="_password"
+        id="inputPassword"
+        class="form-control"
+        required
+      >
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">
+      Se connecter
+    </button>
+  </form>
+</div>
+{% endblock %}

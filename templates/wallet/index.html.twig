@@ -1,57 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}MyCrypto - Wallets{% endblock %}
+{% block title %}Mes Wallets{% endblock %}
 
 {% block body %}
-    <!-- Header -->
-    <header class="bg-dark py-5">
-        <div class="container px-4 px-lg-5 my-5">
-            <div class="text-center text-white">
-                <h1 class="display-4 fw-bolder">MyCrypto</h1>
-                <p class="lead fw-normal text-white-50 mb-0">Manage Your Crypto Wallets</p>
-            </div>
-        </div>
-    </header>
+<div class="container mt-4">
 
-    <!-- Wallet List Section -->
-    <section class="py-5">
-        <div class="container px-4 px-lg-5">
-            <h2 class="fw-bolder mb-4">Your Wallets</h2>
-            {% if wallets|length > 0 %}
-                <div class="row gx-4 gx-lg-5 row-cols-1 row-cols-md-2 row-cols-xl-3 justify-content-center">
-                    {% for wallet in wallets %}
-                        <div class="col mb-5">
-                            <div class="card h-100">
-                                <!-- Wallet image (placeholder) -->
-                                <img class="card-img-top" src="{{ asset('assets/img/wallet-placeholder.jpg') }}" alt="{{ wallet.name|default('Wallet') }}" />
-                                <!-- Wallet details -->
-                                <div class="card-body p-4">
-                                    <div class="text-center">
-                                        <h5 class="fw-bolder">{{ wallet.name|default('Unnamed Wallet') }}</h5>
-                                        <p class="text-muted">ID: {{ wallet.id|default('N/A') }}</p>
-                                        <p>{{ wallet.cryptoassets|length }} Crypto Asset{{ wallet.cryptoassets|length != 1 ? 's' : '' }}</p>
-                                    </div>
-                                </div>
-                                <!-- Wallet actions -->
-                                <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                    <div class="text-center">
-                                        <a class="btn btn-outline-dark mt-auto" href="{{ path('wallet_show', {'id': wallet.id}) }}">View Wallet</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="text-center">
-                    <p class="text-muted">No wallets found. Start by creating a new wallet!</p>
-                    {# Optional: Add a link to create a new wallet if the route exists #}
-                    {# <a href="{{ path('wallet_new') }}" class="btn btn-primary">Create New Wallet</a> #}
-                </div>
-            {% endif %}
-            <div class="text-center mt-4">
-                <a href="{{ path('cryptoasset_index') }}" class="btn btn-secondary">View All Crypto Assets</a>
-            </div>
+    <h1 class="h3 mb-3">Mon Wallet</h1>
+
+    {% if wallets is empty %}
+        <div class="alert alert-info">
+            Aucun wallet disponible.
         </div>
-    </section>
+    {% else %}
+
+        <div class="row g-3">
+        {% for wallet in wallets %}
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ wallet.name }}
+                        </h5>
+
+                        <p class="text-muted small">
+                            {{ wallet.description }}
+                        </p>
+
+                        <a href="{{ path('wallet_show', { id: wallet.id }) }}"
+                           class="btn btn-outline-primary btn-sm">
+                            Ouvrir
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        {% endfor %}
+        </div>
+
+    {% endif %}
+
+</div>
 {% endblock %}
